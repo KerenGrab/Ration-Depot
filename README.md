@@ -155,11 +155,3 @@ Other teams can receive Offers and petitions on the shared network. Use practice
 | Both clients receive `0xF` | Inspect `depot.log` for the HTTP status, deadline or invalid response. A healthy startup check alone cannot establish that a round succeeded. |
 | A client returns to discovery | Inspect `terminal.log`. A failed TCP exchange temporarily excludes that endpoint and preserves the input. |
 | PyCharm shows an empty suite | Check the project root, interpreter and `tests/__init__.py`. Use the discovery command above from the root. |
-
-## Before submission
-
-1. Check the course forum for updates to v1.0. Coordinate a round with another team's Terminal connecting to our Depot. See the [remaining checks](docs/TEST_REPORT.md#remaining-checks) for the name limit and TCP half-close cases.
-2. Preserve the team's existing repository and genuine history. Use meaningful commits and branches with contributions from all team members. The isolated workspace cannot push to GitHub. Keep any separate remote private while the project contains unpublished research or contest text.
-3. Put one final petition of at most 1,024 **characters** in each of `best-petition.txt` and `worst-petition.txt`. Restart the Depot after changing its rival text. Review who can read the repository and its history.
-4. Inspect the submission ZIP after extraction. It must contain the repository folder, the hidden `.git` directory and both final petition files. Exclude logs, captures, credentials, caches and drafts. [Ignore rules](.gitignore) affect untracked files and do not filter a ZIP made from a folder.
-5. Submit once per team on Moodle by **5 January 2027, 23:59**, per the v1.0 brief, pages 1-2 and 9-10.
