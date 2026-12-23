@@ -2,9 +2,9 @@
 
 [Project guide](../README.md) · [Architecture](ARCHITECTURE.md) · [Change history](CHANGELOG.md)
 
-**Build under review** — Technical Final, 23 December 2026. This report summarizes recorded runs. The documentation update changed no executable files, tests or fixtures and did not trigger a new system run.
+**Build under review** — Technical Final, 23 December 2026. This report includes recorded automated tests and live course workspace validation. Documentation changes did not modify executable files, tests or fixtures.
 
-**Result** — All 151 test methods passed on both recorded Linux runs. The staff Overseer was exercised with the earlier Integrated build. Verification of Technical Final in the course workspace and interoperability with another team remain open.
+**Result** — All 151 test methods passed in three recorded Linux runs. Technical Final successfully completed real-pair and solo-round validation against the staff Overseer. Outgoing cross-team compatibility was verified. Incoming cross-team compatibility and final Windows verification remain open.
 
 ## Recorded environments
 
@@ -12,6 +12,7 @@
 | --- | --- | --- | --- | ---: |
 | Technical Final | Linux, Python 3.12.16 | Working copy, full `unittest` suite | 151 passed, 0 failed, 0 skipped | 44.538 s |
 | Technical Final | Linux, Python 3.13.5 | Fresh extraction, full `unittest` suite | 151 passed, 0 failed, 0 skipped | 46.017 s |
+| Technical Final | BGU course Linux workspace | Full unittest suite | 151 passed | 44.231 s |
 | Technical Final | Python 3.11 syntax target | Static check of 32 Python files | 32 files passed the syntax check | — |
 | Integrated | Windows 11, Python 3.11.9 | Suite in three groups, plus test discovery | 126 passed | 25.5 s wall time |
 | Reviewed | PyCharm Community on Windows, Python 3.11.9 | Full rerun after isolating a failure | 91 passed | 42.646 s |
@@ -139,14 +140,78 @@ Use the project root and close existing sessions to avoid UDP contention. Each c
 
 For interactive sessions and simulated failures, see the [run instructions](../README.md#interactive-practice). Short test deadlines and the scheduling exercise apply only to the test setup.
 
+## Course workspace validation - 2026-12-23
+
+Build: Technical Final, commit `97b75ee`.
+Environment: BGU course Linux workspace.
+
+| Validation | Observed result |
+|---|---|
+| Full automated test suite | 151/151 passed in 44.231 seconds |
+| Git repository integrity | Passed (`git fsck --full`) |
+| Real Overseer health check | HTTP 200, online |
+| Real pair | Two petitions, one pair, two replies |
+| Pair verdicts | Ada granted (0x1), Noa denied (0x0) |
+| Pair processing time | 4.6 seconds |
+| Solo round | One petition, one fake rival, one reply |
+| Solo verdict | Ada granted (0x1) |
+| Solo total waiting time | 34.2 seconds |
+| Solo pair processing time | 4.2 seconds |
+| Send and judge errors | Zero in both isolated rounds |
+| External Depot compatibility | Passed with user155-test |
+| Shared discovery | Both Terminals selected the external Depot |
+| Source integrity | No tracked files changed during testing |
+
+### Live integration observations
+
+Both isolated rounds used the real course Overseer at
+`http://172.30.0.1:8000`.
+
+The Depot and Terminals were isolated using temporary
+in-memory loopback configuration overrides. No source
+files were modified for these checks.
+
+The solo round created one fake rival, Comrade Nobody.
+The observed timing was consistent with the required
+30-second waiting period, although the exact creation
+timestamp was not independently measured.
+
+The external Depot round returned complementary verdicts
+and matching rival names to both Terminals.
+
+Incoming cross-team compatibility remains unverified.
+The external Depot's HTTP exchange was not independently
+observed.
+
+### Repository and reproduction notes
+
+Research fixtures are intentionally excluded from Git
+to protect private research data. They remain available
+in the local course workspace and are required for the
+full replay test suite.
+
+A Git-only checkout therefore does not contain all
+prerequisites for reproducing the full test suite.
+
+No private petition text is included in this report.
+
 ## Remaining checks
 
-- [ ] **Windows and PyCharm.** Open Technical Final, run **00 Local Demo**, and check that a declined long name can be corrected before discovery.
-- [ ] **Course workspace.** Use practice text on the final build. Check a real pair and a solo round against the staff service. Verify both views against the Depot's result codes.
-- [ ] **Shared discovery.** Confirm which Depot each client selected when several Offers are present. Record the selected endpoint and result without retaining petition text in the report.
-- [ ] **Cross-team compatibility.** Exercise our Terminal with another team's Depot and their Terminal with ours. Check the name boundary and whether the peer half-closes its socket.
+- [ ] **Windows and PyCharm.** Verify Technical Final,
+  run Local Demo, and check long-name correction.
+- [x] **Course workspace.** Verify a real pair and a
+  solo round against the real Overseer.
+- [x] **Shared discovery.** Record the selected Depot
+  and complementary verdicts.
+- [x] **Cross-team outgoing compatibility.** Our
+  Terminals successfully used an external Depot.
+- [ ] **Cross-team incoming compatibility.** Verify
+  an external Terminal against our Depot.
+- [ ] **Additional cross-team edge cases.** Verify
+  name boundaries and peer half-close behavior.
 
-Record the build, environment, observed result and any limitation for each new check. Leave a check open when a peer or service is unavailable.
+Record the environment, observed results and limitations
+for each additional check.
 
 ## Evidence sources
 
