@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Local Stack (Overseer + Depot + 2 Terminals)" type="CompoundRunConfigurationType">
+    <toRun name="1 Fake Overseer" type="PythonConfigurationType" />
+    <toRun name="2 Depot" type="PythonConfigurationType" />
+    <toRun name="3a Terminal A" type="PythonConfigurationType" />
+    <toRun name="3b Terminal B" type="PythonConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

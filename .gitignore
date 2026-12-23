@@ -1,0 +1,41 @@
+# Python bytecode and local environments
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Local editor state. Keep the shared PyCharm configurations in .run/.
+.idea/
+.vscode/
+*.iml
+
+# Test caches and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local settings and drafts. Keep the two required petition files at the root.
+.env
+.env.*
+!.env.example
+/private/
+
+# Runtime logs, traffic captures and research journals.
+# The two curated JSONL files in tests/fixtures/ are part of the test suite.
+*.log
+*.log.*
+*.pcap
+*.pcapng
+study_log.jsonl
+
+# Generated bundles and operating system metadata
+*.zip
+__MACOSX/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Personal study material
+/Magic_Cookie_HE.pdf
