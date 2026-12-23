@@ -60,9 +60,9 @@ To try a solo round, submit only one petition. After at least 30 seconds the Dep
 ### Input and display
 
 - A name occupies at most **32 UTF-8 bytes**. If it is too long, review the proposed prefix. Type `y` to accept or press Enter to retype. Enter at the next round's name prompt reuses the accepted name.
-- Enter a nonblank petition of **1–1,024 UTF-8 bytes**. An invalid petition prompts for that field again. Type `/name` at the petition prompt to edit the name or `//name` to send the literal text `/name`.
+- Enter a nonblank petition of **1-1,024 UTF-8 bytes**. An invalid petition prompts for that field again. Type `/name` at the petition prompt to edit the name or `//name` to send the literal text `/name`.
 - For a scripted client, use `python practice.py terminal --name Ada --petition "I fixed the pump." --rounds 1` with the practice Depot running. Scripted clients use a transcript, shorten long names with a warning and treat petition text literally.
-- The preview accepts Enter for next, `B` for back, `1`–`8` to jump and `Q` to quit. Confirm each choice with Enter. Exit the preview before typing shell commands.
+- The preview accepts Enter for next, `B` for back, `1`-`8` to jump and `Q` to quit. Confirm each choice with Enter. Exit the preview before typing shell commands.
 - Use a Unicode terminal around 100 columns by 32 rows for portraits. Use `--plain` or set `NO_COLOR` for a transcript. A limited display can substitute characters on screen without changing the bytes sent.
 
 ### PyCharm Community
@@ -123,7 +123,7 @@ python tools/local_demo.py
 python -m unittest -v tests.test_release.MagicCookieTests
 ```
 
-**Full suite.** Two of the 151 test methods replay 166 cases. They read `tests/fixtures/trials.jsonl` (cases 1–90) and `tests/fixtures/research.jsonl` (N01–N76). Both files stay outside Git. Use a workspace containing both files for the full suite. Each replay command needs its corresponding file.
+**Full suite.** Two of the 151 test methods replay 166 cases. They read `tests/fixtures/trials.jsonl` (cases 1-90) and `tests/fixtures/research.jsonl` (N01-N76). Both files stay outside Git. Use a workspace containing both files for the full suite. Each replay command needs its corresponding file.
 
 ```shell
 python -m unittest discover -s tests -t . -v
@@ -162,4 +162,4 @@ Other teams can receive Offers and petitions on the shared network. Use practice
 2. Preserve the team's existing repository and genuine history. Use meaningful commits and branches with contributions from all team members. The isolated workspace cannot push to GitHub. Keep any separate remote private while the project contains unpublished research or contest text.
 3. Put one final petition of at most 1,024 **characters** in each of `best-petition.txt` and `worst-petition.txt`. Restart the Depot after changing its rival text. Review who can read the repository and its history.
 4. Inspect the submission ZIP after extraction. It must contain the repository folder, the hidden `.git` directory and both final petition files. Exclude logs, captures, credentials, caches and drafts. [Ignore rules](.gitignore) affect untracked files and do not filter a ZIP made from a folder.
-5. Submit once per team on Moodle by **5 January 2027, 23:59**, per the v1.0 brief, pages 1–2 and 9–10.
+5. Submit once per team on Moodle by **5 January 2027, 23:59**, per the v1.0 brief, pages 1-2 and 9-10.
