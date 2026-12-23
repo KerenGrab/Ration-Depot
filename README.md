@@ -2,11 +2,11 @@
 
 **Packet Pantry** · Intro to Computer Networks 2026 · *The Last Hackathon on Earth*, v1.0
 
-**Technical Final** · [151 tests passed per recorded Linux run](docs/TEST_REPORT.md#recorded-environments) · [Pending lab checks](docs/TEST_REPORT.md#remaining-checks)
+**Technical Final** · [151/151 tests passed in each of three Linux runs](docs/TEST_REPORT.md#recorded-environments) · [Windows checks](docs/TEST_REPORT.md#windows-checks) · [Remaining checks](docs/TEST_REPORT.md#remaining-checks)
 
 A citizen submits a petition for one ration. A Terminal discovers a Depot over UDP and sends the petition over TCP. The Depot pairs two petitions, asks the Overseer over HTTP and sends each Terminal a personal verdict. **Ration Pass** displays the round as a citizen card or a live Depot dashboard.
 
-[Hebrew guide](START_HERE_HE.md) · [Architecture and protocol](docs/ARCHITECTURE.md) · [Test report](docs/TEST_REPORT.md) · [Changelog](docs/CHANGELOG.md) · [Magic cookie guide in Hebrew](Magic_Cookie_HE.pdf)
+[Hebrew guide](START_HERE_HE.md) · [Architecture and protocol](docs/ARCHITECTURE.md) · [Test report](docs/TEST_REPORT.md) · [Changelog](docs/CHANGELOG.md) · [Magic cookie and Offer layout](docs/ARCHITECTURE.md#magic-cookie-and-the-corrected-offer)
 
 | Citizen view | Depot dashboard |
 | --- | --- |
@@ -40,7 +40,7 @@ LOCAL CHECK PASSED | 2 UDP discoveries, 2 TCP replies, 1 HTTP decision
 | Try one complete round | `python tools/local_demo.py` | Loopback with a temporary judge |
 | Enter petitions interactively | [Three terminal tabs](#interactive-practice) | Loopback with a judge inside the Depot process |
 | Control judge failures | [Four PowerShell tabs](#four-powershell-tabs) | Loopback with a separate judge on port 8000 |
-| Replay a recorded outcome | `python tools/replay_trial.py N20` | Loopback TCP and HTTP with discovery disabled |
+| Replay a recorded outcome with [local data](#tests-and-replays) | `python tools/replay_trial.py N20` | Loopback TCP and HTTP with discovery disabled |
 | Work with the staff service | [Course workspace](#course-workspace) | Shared discovery and the course Overseer |
 
 ## Interactive practice
@@ -67,7 +67,9 @@ To try a solo round, submit only one petition. After at least 30 seconds the Dep
 
 ### PyCharm Community
 
-Open the inner `Ration_Depot` directory with **File → Open** and select a Python interpreter. The [shared run configurations](.run/) use project-relative paths. The **Terminal** tab is useful when the Run window displays plain text.
+Open the inner `Ration_Depot` directory with **File → Open** and select a Python interpreter. The [shared run configurations](.run/) use project-relative paths. Use **00 Local Demo** to check the network flow.
+
+For portraits on Windows, open PowerShell in a separate Windows Terminal window, maximize it and run `python preview.py` from the project directory. In our [Windows checks](docs/TEST_REPORT.md#windows-checks), PyCharm sometimes clipped portraits or left gaps between rows. The external window displayed them correctly. Use `python preview.py --plain` for text output. The preview reads navigation keys interactively. Piped input displays only the selected page.
 
 | Run configuration | Purpose |
 | --- | --- |
@@ -75,8 +77,8 @@ Open the inner `Ration_Depot` directory with **File → Open** and select a Pyth
 | **Local Stack (Overseer + Depot + 2 Terminals)** | Start the four local processes together |
 | **1 Fake Overseer**, **2 Depot**, **3a Terminal A**, **3b Terminal B** | Start the same processes individually, in this order |
 | **3 Terminal** | Start another local client |
-| **0 Replay Trial 38** | Inspect a verdict whose explanation contradicts its winner |
-| **All tests** | Discover the `unittest` suite with a loopback fallback judge URL |
+| **0 Replay Trial 38** | Inspect a contradictory explanation using the local `trials.jsonl` file |
+| **All tests** | Run the `unittest` suite with both [local replay files](#tests-and-replays) available |
 
 ### Four PowerShell tabs
 
@@ -114,7 +116,14 @@ The HTTP winner identifies a position in the pair. The TCP result describes the 
 
 ## Tests and replays
 
-Run these separately from interactive sessions. The suite uses Python's built-in `unittest` and local test doubles.
+Close running sessions before testing. With a fresh Git checkout, the demo and these seven protocol checks work without private data.
+
+```shell
+python tools/local_demo.py
+python -m unittest -v tests.test_release.MagicCookieTests
+```
+
+**Full suite.** Two of the 151 test methods replay 166 cases. They read `tests/fixtures/trials.jsonl` (cases 1–90) and `tests/fixtures/research.jsonl` (N01–N76). Both files stay outside Git. Use a workspace containing both files for the full suite. Each replay command needs its corresponding file.
 
 ```shell
 python -m unittest discover -s tests -t . -v
@@ -122,7 +131,7 @@ python tools/replay_trial.py 38
 python tools/replay_trial.py N20
 ```
 
-The [test report](docs/TEST_REPORT.md) records 151 tests on each of two Linux interpreters, including two tests that exercise 166 replay cases. It distinguishes those results from earlier lab observations and lists the checks still open.
+**Course results.** Our Depot completed a two-citizen round and a solo round with the staff Overseer. Both of our Terminals also completed a round with another team's Depot. The [remaining checks](docs/TEST_REPORT.md#remaining-checks) include connecting another team's Terminal to our Depot.
 
 ## Course workspace
 
@@ -149,7 +158,7 @@ Other teams can receive Offers and petitions on the shared network. Use practice
 
 ## Before submission
 
-1. Check the course forum for updates to v1.0. Verify the final build against the staff service and coordinate cross-team checks in both directions.
+1. Check the course forum for updates to v1.0. Coordinate a round with another team's Terminal connecting to our Depot. See the [remaining checks](docs/TEST_REPORT.md#remaining-checks) for the name limit and TCP half-close cases.
 2. Preserve the team's existing repository and genuine history. Use meaningful commits and branches with contributions from all team members. The isolated workspace cannot push to GitHub. Keep any separate remote private while the project contains unpublished research or contest text.
 3. Put one final petition of at most 1,024 **characters** in each of `best-petition.txt` and `worst-petition.txt`. Restart the Depot after changing its rival text. Review who can read the repository and its history.
 4. Inspect the submission ZIP after extraction. It must contain the repository folder, the hidden `.git` directory and both final petition files. Exclude logs, captures, credentials, caches and drafts. [Ignore rules](.gitignore) affect untracked files and do not filter a ZIP made from a folder.

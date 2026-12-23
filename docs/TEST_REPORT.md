@@ -4,7 +4,7 @@
 
 **Build under review** — Technical Final, 23 December 2026. This report includes recorded automated tests and live course workspace validation. Documentation changes did not modify executable files, tests or fixtures.
 
-**Result** — All 151 test methods passed in three recorded Linux runs. Technical Final successfully completed real-pair and solo-round validation against the staff Overseer. Outgoing cross-team compatibility was verified. Incoming cross-team compatibility and final Windows verification remain open.
+**Result** — All 151 test methods passed in each of three Linux runs. The staff Overseer judged a two-citizen round and a solo round through our Depot. Our Terminals also completed a round with another team's Depot. The [Windows checks](#windows-checks) covered the local demo, the preview and name correction. The [remaining checks](#remaining-checks) involve a peer Terminal and cross-team edge cases.
 
 ## Recorded environments
 
@@ -12,12 +12,13 @@
 | --- | --- | --- | --- | ---: |
 | Technical Final | Linux, Python 3.12.16 | Working copy, full `unittest` suite | 151 passed, 0 failed, 0 skipped | 44.538 s |
 | Technical Final | Linux, Python 3.13.5 | Fresh extraction, full `unittest` suite | 151 passed, 0 failed, 0 skipped | 46.017 s |
-| Technical Final | BGU course Linux workspace | Full unittest suite | 151 passed | 44.231 s |
+| Technical Final | BGU course Linux workspace | Full `unittest` suite | 151 passed | 44.231 s |
+| Technical Final | Windows 11, Python 3.11 | [Local demo, interactive preview and input](#windows-checks) | Demo and input passed. Preview displayed correctly in Windows Terminal. | — |
 | Technical Final | Python 3.11 syntax target | Static check of 32 Python files | 32 files passed the syntax check | — |
 | Integrated | Windows 11, Python 3.11.9 | Suite in three groups, plus test discovery | 126 passed | 25.5 s wall time |
 | Reviewed | PyCharm Community on Windows, Python 3.11.9 | Full rerun after isolating a failure | 91 passed | 42.646 s |
 
-Counts describe individual runs of successive builds. The same tests appear in several rows. The Python 3.11 check on Technical Final covers syntax only.
+Counts describe individual runs of successive builds. The same tests appear in several rows. The Python 3.11 syntax check and the Windows session covered different tasks. The three full Technical Final suite results above all come from Linux.
 
 **Earlier failure worth retaining.** On Reviewed, the first PyCharm discovery attempt could not import the test directory. Recognizing [tests as a package](../tests/__init__.py) resolved discovery. A subsequent full run returned `(15, 15)` instead of `(0, 1)` in the UTF-8 and JSON boundary test. That test passed in isolation and the complete rerun passed. The initial pair of unavailable results has no confirmed root cause.
 
@@ -70,7 +71,7 @@ Two test methods inside the 151-method suite replay 166 cases. The cases use a r
 | 43–90 | 48 | Saved results for 24 scenarios, each submitted in both orders |
 | N01–N76 | 76 | Neutral text generated from recorded aliases, byte counts, pair order, winner, explanation category and rationale lengths |
 
-The first two groups share [trials.jsonl](../tests/fixtures/trials.jsonl), which contains practice texts and rationales. [research.jsonl](../tests/fixtures/research.jsonl) stores metadata for the third group. Keep both files with the suite. The private research journal is unnecessary for replay.
+The first two groups use `tests/fixtures/trials.jsonl` for practice texts and rationales. The third uses `tests/fixtures/research.jsonl` for metadata. See the [reproduction notes](#repository-and-reproduction-notes) for availability. Replays do not need the original research journal.
 
 **What passed.** For all 166 cases the tests checked the ordered JSON sent to `/adjudicate`, the two personal result codes and rival names. The winning position received `0x1` and the other received `0x0`. These cases establish the translation from a supplied decision to TCP replies. They bypass UDP and cannot predict what the staff judge would choose on a new request.
 
@@ -127,7 +128,7 @@ In a **separate local failure exercise**, the fake judge returned HTTP 500 five 
 
 ## Reproduction guide
 
-Use the project root and close existing sessions to avoid UDP contention. Each command can run independently. No third-party test runner is required.
+Use the project root and close existing sessions to avoid UDP contention. The full suite requires both [local replay files](#replaying-166-decisions). Case `N20` needs only `research.jsonl`. A fresh Git checkout supports the demo and the seven cookie checks without either file. All commands use the Python standard library.
 
 | Goal | Command | Expected signal |
 | --- | --- | --- |
@@ -195,23 +196,30 @@ prerequisites for reproducing the full test suite.
 
 No private petition text is included in this report.
 
+## Windows checks
+
+On 23 December 2026, the team checked Technical Final on Windows 11 with Python 3.11. PyCharm Community ran the local demo. Windows PowerShell 5.1 in a separate Windows Terminal window hosted the interactive checks.
+
+| Check | What happened | Scope |
+| --- | --- | --- |
+| **00 Local Demo** | Ada received `GRANTED` and Noa received `DENIED`. The demo reported two UDP discoveries, two TCP replies and one HTTP decision, then exited with code 0. | Loopback with the local judge |
+| **Ration Pass preview** | Portraits and text were aligned during interactive navigation in the external window. In PyCharm some portraits showed uneven row spacing or appeared cropped. | Manual inspection of simulated screens, with no network traffic |
+| **Name correction** | The Terminal offered a 32-byte prefix for a 36-byte ASCII name. After `n`, it asked again, accepted `Ada` and displayed the petition prompt. | Input validation before discovery. No petition was sent. |
+
+The cause of the PyCharm rendering issue remains unconfirmed. To inspect the portraits, maximize the external window, run `python preview.py` and use Enter to advance. Press `Q` and Enter to exit. The [preview](../preview.py) returns after one page when input is piped, so that shortcut cannot verify all eight screens.
+
+To repeat the input check locally, launch `python practice.py terminal`, enter `ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890`, decline the shorter name and enter `Ada`. Press Ctrl+C at the petition prompt.
+
 ## Remaining checks
 
-- [ ] **Windows and PyCharm.** Verify Technical Final,
-  run Local Demo, and check long-name correction.
-- [x] **Course workspace.** Verify a real pair and a
-  solo round against the real Overseer.
-- [x] **Shared discovery.** Record the selected Depot
-  and complementary verdicts.
-- [x] **Cross-team outgoing compatibility.** Our
-  Terminals successfully used an external Depot.
-- [ ] **Cross-team incoming compatibility.** Verify
-  an external Terminal against our Depot.
-- [ ] **Additional cross-team edge cases.** Verify
-  name boundaries and peer half-close behavior.
+- [x] **Windows.** The local demo passed, the external preview displayed correctly and the Terminal accepted a corrected name. The PyCharm display limitation is [documented above](#windows-checks).
+- [x] **Course workspace.** The staff Overseer returned decisions for a pair and a solo round.
+- [x] **Shared discovery and outgoing compatibility.** Both of our Terminals selected the same external Depot, received complementary verdicts and identified each other as rivals.
+- [ ] **Incoming compatibility.** Have another team's Terminal submit a practice petition to our Depot. Confirm that it receives the expected verdict and rival name.
+- [ ] **Name boundary with a peer.** Check that a 32-byte UTF-8 name arrives intact and the peer reads the following field correctly.
+- [ ] **TCP half-close with a peer.** If a peer calls `shutdown(SHUT_WR)` after a complete petition, record the timing and compare the default policy with [`--allow-half-close`](ARCHITECTURE.md#tcp-half-close).
 
-Record the environment, observed results and limitations
-for each additional check.
+The local boundary and half-close tests exercised controlled clients. Keep the cross-team items open until another implementation participates. Record the environment, outcome and limitations without including petition text.
 
 ## Evidence sources
 
